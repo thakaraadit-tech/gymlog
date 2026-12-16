@@ -501,7 +501,7 @@ body.logging #mini{display:none}
 .vk.sc{justify-content:center;gap:4px;margin-top:10px}
 .vk.sc i{width:20px;height:6px;border-radius:2px;background:var(--tx)}
 .vk.sc span{margin:0 6px}
-.ml{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.mlst{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .mr{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;align-items:center;gap:12px;min-height:28px}
 .mr .nm{font-size:14px;color:var(--tx2);white-space:nowrap}
 .mr .tr{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}
@@ -513,24 +513,19 @@ body.logging #mini{display:none}
 .sv2 .num{font-size:18px;line-height:24px;font-weight:600;color:var(--tx)}
 .chart .vb{font-weight:600;fill:var(--tx)}
 .chart .dvn{font-size:13px;fill:var(--tx2);font-weight:400}
-.ses{display:grid;gap:8px}
-.ses>div{background:var(--s2);border-radius:10px;padding:8px 8px 6px;cursor:pointer}
-.ses .sd{display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:var(--tx3)}
-.ses .sd b{font-weight:400;color:var(--tx2)}
-.ses svg{display:block;margin-top:6px}
+.hw .bcode{display:block;flex:none;margin-right:4px}
+.bcode rect{fill:var(--p)}
 /* tap any point, bar, square or muscle for its numbers */
 #tip{position:fixed;left:0;top:0;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:6px 10px;border-radius:8px;background:var(--s4);color:var(--tx);font-size:13px;line-height:18px;pointer-events:none;opacity:0;transition:opacity .12s var(--ease)}
 #tip.on{opacity:1}
 .viz :is(rect,circle,path).tipped,.chart circle.tipped{stroke:var(--tx)!important;stroke-width:1.75!important}
 .viz g.tipped text{fill:var(--tx)}
 .viz g.tipped circle{stroke:var(--tx)!important}
-.ses>div.tipped{box-shadow:inset 0 0 0 1.5px var(--tx2)}
 /* graphs build in when the screen opens */
 :is(.intro .hm,.anim.hm,.anim .hm) .mu{animation:mlit .5s var(--ease) both;animation-delay:calc(var(--d) + .1s)}
 :is(.intro,.anim) .mr .tr i{animation:gx .6s var(--ease) both;animation-delay:calc(var(--i)*45ms + .15s)}
 :is(.intro,.anim) .dvb{animation:gx .55s var(--ease) both;animation-delay:calc(var(--i)*35ms + .1s)}
-:is(.intro,.anim) .yc .on{animation:qin .4s var(--ease) both;transform-box:fill-box;transform-origin:center;animation-delay:calc(var(--k)*22ms + .1s)}
-:is(.intro,.anim) .ses rect{animation:gy .5s var(--ease) both;transform-box:fill-box;transform-origin:bottom;animation-delay:calc(var(--k)*30ms + .1s)}
+.intro .bcode rect{animation:gy .45s var(--ease) both;transform-box:fill-box;transform-origin:bottom;animation-delay:calc(var(--k)*14ms + .12s)}
 :is(.intro,.anim) .lad .fill{animation:gx .8s var(--ease) both;transform-box:fill-box;transform-origin:left;animation-delay:.15s}
 :is(.intro,.anim) .lad .nd{animation:qin .4s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center;animation-delay:calc(var(--i)*70ms + .2s)}
 :is(.intro,.anim) .puc .col{animation:gy .5s var(--ease) both;transform-box:fill-box;transform-origin:bottom;animation-delay:calc(var(--i)*40ms + .3s)}
@@ -795,7 +790,7 @@ return`<section class="card heat" id="heat"><div class="row"><h2 class="ct grow"
 <div class="seg sm" role="tablist" aria-label="Time range" style="--n:${fromIdx==null?ci:fromIdx}" data-k="${ci}"><span class="segpill" aria-hidden="true"></span>${[['week','Week'],['month','Month'],['all','All']].map(([k,l])=>`<button role="tab" aria-selected="${k===r}" class="${k===r?'on':''}" data-act="heatr" data-r="${k}">${l}</button>`).join('')}</div>
 <div class="chart viz hm" role="img" aria-label="Body map shaded by sets per muscle${rows.length?', most: '+esc(MUSN[rows[0][0]]):''}">${musc(null,fx)}<div class="fb"><span>Front</span><span>Back</span></div></div>
 <div class="vk sc" aria-hidden="true"><span>Fewer sets</span>${OP.slice(1).map(o=>`<i style="opacity:${o}"></i>`).join('')}<span>More</span></div>
-${rows.length?`<div class="ml">${rows.slice(0,6).map(([k,v],i)=>`<div class="mr"><span class="nm">${MUSN[k]}</span><span class="tr"><i style="--i:${i};width:${(v/max*100).toFixed(1)}%"></i></span><span class="n">${f1(v)}</span></div>`).join('')}</div>
+${rows.length?`<div class="mlst">${rows.slice(0,6).map(([k,v],i)=>`<div class="mr"><span class="nm">${MUSN[k]}</span><span class="tr"><i style="--i:${i};width:${(v/max*100).toFixed(1)}%"></i></span><span class="n">${f1(v)}</span></div>`).join('')}</div>
 <p class="lab gn">${low.length?`Least trained: ${low.map(([k,v])=>`${MUSN[k]} (${f1(v)} set${v===1?'':'s'})`).join(' and ')}. `:''}Helper muscles count as half a set.</p>`:`<div class="empty">No sets ${r==='week'?'in the last 7 days':'in the last 30 days'}</div>`}</section>`}
 
 /* 2. then vs now: every lift, first session to latest */
@@ -846,7 +841,7 @@ return`<section class="card"><div class="row"><h2 class="ct grow">Stronger vs he
 function ladderCard(){const id=statIds().find(i=>i==='pullup'||/pull.?up|chin/i.test(exI(i).n));if(!id)return'';const R=exRows(id);if(!R.length)return'';
 const best=Math.max(...R.flatMap(r=>r.e.sets.map(s=>s.r))),mu=S.workouts.some(w=>(w.ex||[]).some(e=>/muscle.?up/i.test(exN(e))&&(e.sets||[]).some(s=>s.r>0))),last=R.slice(-8);
 charts.push({id:'g-lad',draw:W=>ladSvg(W,best,mu)},{id:'g-pu',draw:W=>puSvg(W,last)});
-return`<section class="card"><div class="row"><h2 class="ct grow">Pull-up ladder</h2><span class="lab">most strict reps in a set</span></div><div class="chart viz" id="g-lad"></div><div class="ml"><span class="lab">First set, each session</span><div class="chart viz" id="g-pu" style="margin-top:8px"></div></div>${mu?'':'<p class="lab gn">Add Muscle-ups as an exercise when you get your first one and the last step ticks off</p>'}</section>`}
+return`<section class="card"><div class="row"><h2 class="ct grow">Pull-up ladder</h2><span class="lab">most strict reps in a set</span></div><div class="chart viz" id="g-lad"></div><div class="mlst"><span class="lab">First set, each session</span><div class="chart viz" id="g-pu" style="margin-top:8px"></div></div>${mu?'':'<p class="lab gn">Add Muscle-ups as an exercise when you get your first one and the last step ticks off</p>'}</section>`}
 function ladSvg(W,best,mu){const V=[5,8,10,12,15,20],N=V.length+1,L=16,sp=(W-2*L)/(N-1),X=i=>L+i*sp,cy=44;let pos=-1;V.forEach((v,i)=>{if(best>=v)pos=i});
 let fr=pos<0?0:pos;if(pos>=0&&pos<V.length-1)fr=pos+Math.min(1,(best-V[pos])/(V[pos+1]-V[pos]));if(mu)fr=N-1;const done=i=>i<V.length?best>=V[i]:mu;
 let s=`<svg width="${W}" height="98" viewBox="0 0 ${W} 98" class="lad" role="img" aria-label="Pull-up ladder, best ${best} strict reps"><line x1="${X(0)}" x2="${X(N-1)}" y1="${cy}" y2="${cy}" style="stroke:var(--s3)" stroke-width="4" stroke-linecap="round"/>`;
@@ -860,30 +855,10 @@ R.forEach((r,i)=>{const v=vals[i],x=i*step+step/2-bw/2,hl=i===n-1||i===bi;s+=`<p
 if(hl)s+=`<text x="${x+bw/2}" y="${Y(v)-6}" text-anchor="middle" class="vl vb">${v}</text>`;if(all||i===0||i===n-1)s+=`<text x="${x+bw/2}" y="${H-4}" text-anchor="middle" class="ax">${esc(short(r.w.date))}</text>`});
 return s+'</svg>'}
 
-/* 5. training calendar: last 20 weeks, one square a day */
-const CALW=20;
-function calStart(){const t=pd(today()),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7)-(CALW-1)*7);return m}
-function calCard(){const ws=sorted();if(!ws.length)return'';const from=ds(calStart()),in_=ws.filter(w=>w.date>=from);let gap=0;for(let i=1;i<in_.length;i++)gap=Math.max(gap,diff(in_[i-1].date,in_[i].date));
-const n={};for(const w of in_){const k=w.type==='lower'?'legs':w.type;n[k]=(n[k]||0)+1}
-charts.push({id:'g-cal',draw:W=>calSvg(W)});
-return`<section class="card"><div class="row"><h2 class="ct grow">Training calendar</h2><span class="lab">last ${CALW} weeks</span></div><div class="row" style="align-items:flex-end;margin-top:8px"><div class="big grow"><span class="cu">${in_.length}</span><small>workout${in_.length===1?'':'s'}</small></div>${gap>=7?`<div class="sv2"><span class="lab">longest break</span><span class="num">${gap} days</span></div>`:''}</div><div class="chart viz" id="g-cal"></div><div class="vk">${[['push','Push'],['pull','Pull'],['legs','Legs and Lower'],['upper','Upper']].filter(([k])=>n[k]).map(([k,l])=>`<span><i style="background:${T(k).c}"></i>${l} ${n[k]}</span>`).join('')}</div></section>`}
-function calSvg(W){const by={};for(const w of sorted())by[w.date]=w.type;const td=today(),start=calStart(),L=16,Tp=16,stp=Math.floor((W-L)/CALW),gp=stp>=14?3:2,cs=stp-gp,H=Tp+7*stp,rx=cs>10?3:2;
-let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="yc" role="img" aria-label="Training calendar, last ${CALW} weeks">`;
-['M','','W','','F','',''].forEach((l,i)=>{if(l)s+=`<text class="ax" x="0" y="${Tp+i*stp+cs-1}">${l}</text>`});
-let lm=-1;for(let k=0;k<CALW;k++)for(let d=0;d<7;d++){const day=new Date(start);day.setDate(start.getDate()+k*7+d);const key=ds(day);if(key>td)continue;const x=L+k*stp,y=Tp+d*stp;
-if(d===0&&day.getMonth()!==lm&&(day.getDate()<=7||(k===0&&day.getDate()<=21))){lm=day.getMonth();s+=`<text class="ax" x="${x}" y="10">${MON[lm]}</text>`}else if(d===0&&k===0)lm=day.getMonth();
-const t=by[key];s+=t?`<rect class="on" x="${x}" y="${y}" width="${cs}" height="${cs}" rx="${rx}" style="--k:${k};fill:${T(t).c}" data-tip="${esc(T(t).n)}, ${esc(long(key))}"/>`:`<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="${rx}" style="fill:var(--s2)"/>`;
-if(key===td)s+=`<rect x="${x-1.5}" y="${y-1.5}" width="${cs+3}" height="${cs+3}" rx="${rx+1}" style="fill:none;stroke:var(--tx2)" stroke-width="1.5"/>`}
-return s+'</svg>'}
-
-/* 6. every session as a barcode: one bar per set, taller = more reps */
-function sessCard(){const ws=sorted();if(!ws.length)return'';const ty=[...new Set(ws.slice(-16).map(w=>w.type==='lower'?'legs':w.type))];
-charts.push({id:'g-ses',draw:W=>sesHtml(W)});
-return`<section class="card"><div class="row"><h2 class="ct grow">Every session</h2><span class="lab">sets</span></div><div class="chart viz" id="g-ses"></div><div class="vk">${[['push','Push'],['pull','Pull'],['legs','Legs and Lower'],['upper','Upper']].filter(([k])=>ty.includes(k)).map(([k,l])=>`<span><i style="background:${T(k).c}"></i>${l}</span>`).join('')}</div><p class="lab gn">One bar per set, taller bars are more reps, gaps split the exercises</p></section>`}
-function sesHtml(W){const cols=W<330?3:4,ws=sorted().slice(-cols*4),cw=Math.floor((W-8*(cols-1))/cols)-16,bh=36;
-return`<div class="ses" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${ws.map((w,ci)=>{const ex=(w.ex||[]).map(e=>(e.sets||[]).filter(s=>s.r>0)).filter(a=>a.length),n=ex.reduce((a,ss)=>a+ss.length,0),tot=ex.reduce((a,ss,j)=>a+(j?4:0)+ss.length*3,0)-1,k=Math.min(1,cw/Math.max(1,tot));let x=0,b='';
-ex.forEach((ss,j)=>{if(j)x+=4*k;for(const s of ss){const h=Math.max(3,Math.min(1,s.r/15)*bh);b+=`<rect x="${x.toFixed(2)}" y="${(bh-h).toFixed(1)}" width="${(2*k).toFixed(2)}" height="${h.toFixed(1)}" rx="${k<1?.6:1}" style="--k:${ci};fill:${T(w.type).c}"/>`;x+=3*k}});
-return`<div data-tip="${esc(T(w.type).n)}, ${esc(short(w.date))}: ${n} sets, ${ex.length} exercise${ex.length===1?'':'s'}"><div class="sd"><b>${esc(short(w.date))}</b><span>${n}</span></div><svg width="${cw}" height="${bh}" viewBox="0 0 ${cw} ${bh}" aria-hidden="true">${b}</svg></div>`}).join('')}</div>`}
+/* a workout as a barcode: one bar per set, taller = more reps, gaps split the exercises */
+function barcode(w,bh=28,maxW=104){const ex=(w.ex||[]).map(e=>(e.sets||[]).filter(x=>x.r>0)).filter(x=>x.length);if(!ex.length)return'';const n=ex.reduce((t,x)=>t+x.length,0),tot=ex.reduce((t,x,j)=>t+(j?4:0)+x.length*3,0)-1,k=Math.min(1,maxW/Math.max(1,tot)),cw=Math.ceil(tot*k);let x=0,r='',i=0;
+ex.forEach((ss,j)=>{if(j)x+=4*k;for(const st of ss){const h=Math.max(3,Math.min(1,st.r/15)*bh);r+=`<rect x="${x.toFixed(2)}" y="${(bh-h).toFixed(1)}" width="${(2*k).toFixed(2)}" height="${h.toFixed(1)}" rx="${k<1?.6:1}" style="--k:${i++}"/>`;x+=3*k}});
+return`<svg class="bcode" width="${cw}" height="${bh}" viewBox="0 0 ${cw} ${bh}" role="img" aria-label="${n} sets across ${ex.length} exercise${ex.length===1?'':'s'}">${r}</svg>`}
 
 /* rep records for one lift: best weight at each rep count, now and in the first 4 weeks */
 function rrCard(id){if(exI(id).bw)return'';const R=exRows(id);if(!R.length)return'';const sets=R.flatMap(({w,e})=>e.sets.filter(s=>s.w>0).map(s=>({...s,d:w.date})));if(!sets.length)return'';
@@ -906,8 +881,8 @@ return s+'</svg>'}
 
 /* cards below the fold build in when they scroll into view */
 let lio=null;
-function watchLater(on){if(lio)lio.disconnect();if(!on||!window.IntersectionObserver)return;lio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;lio.unobserve(el);el.classList.add('anim');if(el.dataset.later){delete el.dataset.later;drawIn(el)}setTimeout(()=>el.classList.remove('anim'),1800)}));$('#app').querySelectorAll('.chart,.ml').forEach(el=>{if(el.getBoundingClientRect().top+scrollY>innerHeight)lio.observe(el)})}
-function overview(){if(!S.workouts.length)return`<div class="empty">Log a workout to see your graphs</div>`;return heatCard()+tvnCard()+svhCard()+ladderCard()+calCard()+sessCard()}
+function watchLater(on){if(lio)lio.disconnect();if(!on||!window.IntersectionObserver)return;lio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;lio.unobserve(el);el.classList.add('anim');if(el.dataset.later){delete el.dataset.later;drawIn(el)}setTimeout(()=>el.classList.remove('anim'),1800)}));$('#app').querySelectorAll('.chart,.mlst').forEach(el=>{if(el.getBoundingClientRect().top+scrollY>innerHeight)lio.observe(el)})}
+function overview(){if(!S.workouts.length)return`<div class="empty">Log a workout to see your graphs</div>`;return heatCard()+tvnCard()+svhCard()+ladderCard()}
 
 function vStats(){let h=top('Progress');const tab=S.statTab||'over';
 const sgi=['over','lifts','body','runs'].indexOf(tab),sgf=S._segFrom==null?sgi:S._segFrom;S._segFrom=null;h+=`<div class="seg s4" role="tablist" aria-label="Progress" style="--n:${sgf}" data-n="${sgi}"><span class="segpill" aria-hidden="true"></span>${[['over','Overview'],['lifts','Lifts'],['body','Body'],['runs','Runs']].map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="stab" data-tab="${k}">${l}</button>`).join('')}</div>`;
@@ -933,19 +908,19 @@ return h}
 
 function stripCard(){const W=Math.max(12,Math.min(26,Math.floor((Math.min(innerWidth,560)-74+4)/18))),start=addDays(weekStart(),-7*(W-1));let cells='',lastM=-1,count=0;
 for(let k=0;k<W;k++){for(let d=0;d<7;d++){const s=addDays(start,k*7+d),dt=pd(s);if(d===0&&dt.getMonth()!==lastM&&k<W-1){cells+=`<span class="ml" style="grid-column:${k+1};grid-row:1">${MON[dt.getMonth()]}</span>`;lastM=dt.getMonth()}const w=S.workouts.filter(x=>x.date===s);if(w.length)count++;cells+=`<span class="q${w.length?' w':''}${s>today()?' f':''}" style="--k:${k+d};grid-column:${k+1};grid-row:${d+2};${w.length?gs(w[0].type):''}" title="${esc(long(s))}${w.length?', '+esc(T(w[0].type).n):''}"></span>`}}
-return`<section class="card"><div class="row"><h2 class="ct grow">Training strip</h2><span class="lab">${count} sessions in ${W} weeks</span></div><div class="strip-wrap"><div class="strip" role="img" aria-label="${count} training days in the last ${W} weeks">${cells}</div></div></section>`}
+return`<section class="card"><div class="row"><h2 class="ct grow">Training strip</h2><span class="lab">${count} sessions in ${W} weeks</span></div><div class="strip-wrap"><div class="strip" role="img" aria-label="${count} training days in the last ${W} weeks">${cells}</div></div>${(()=>{const bk=breaks(7).sort((p,q)=>q.g-p.g)[0];return bk?`<p class="lab gn">Longest break ${bk.g} days, ${esc(short(bk.from))} to ${esc(short(bk.to))}</p>`:''})()}</section>`}
 function monthCard(){const now=pd(today());if(!S.cal)S.cal={y:now.getFullYear(),m:now.getMonth()};const {y,m}=S.cal;const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
 let h=`<section class="card"><div class="calh"><button class="ib ghost" data-act="calm" data-d="-1" aria-label="Previous month">${ic('chevL',20)}</button><h2 class="ct grow" style="text-align:center;font-size:17px">${MON[m]} ${y}</h2><button class="ib ghost" data-act="calm" data-d="1" aria-label="Next month">${ic('chevR',20)}</button></div><div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')}`;
 for(let i=0;i<off;i++)h+='<div></div>';let trained=0;
 for(let dd=1;dd<=days;dd++){const s=ds(new Date(y,m,dd));const w=S.workouts.filter(x=>x.date===s);const o=S.runs.some(x=>x.date===s)||S.ball.some(x=>x.date===s);if(w.length)trained++;h+=`<button class="c${w.length?' w':''}${s===today()?' t':''}" data-act="day" data-d="${s}" aria-label="${esc(long(s))}${w.length?', '+esc(w.map(x=>T(x.type).n).join(' and ')):''}"><span class="d">${dd}</span><span class="mk">${w.map(x=>pm(x.type)).join('')}${o?'<span class="ring"></span>':''}</span></button>`}
 return h+`</div><p class="lab caln">${trained} training day${trained===1?'':'s'} in ${MON[m]}. Tap a day to jump to it</p><div class="calk">${TKEYS.filter(k=>k!=='lower').map(k=>`<span>${pm(k)}${k==='legs'?'Legs / Lower':T(k).n}</span>`).join('')}<span><span class="ring"></span>Run or basketball</span></div></section>`}
-function wCard(w,id=''){const ex=(w.ex||[]).filter(e=>e.sets&&e.sets.length);return`<div class="hw"${id} style="${gs(w.type)}"><div class="row"><div class="grow"><h3>${esc(T(w.type).n)}</h3><div class="meta"><span class="num">${w.approx?'≈ ':''}${esc(long(w.date))}</span>${w.dur?`<span class="lab">${w.dur} min</span>`:''}</div>${w.flag?`<div class="flag">${esc(w.flag)}</div>`:''}</div><button class="btn sm ghost" data-act="editw" data-id="${esc(w.id)}">Edit</button></div><div class="exl">${ex.map(e=>`<div><span>${esc(exN(e))}${e.note?`<br><span class="n">${esc(e.note)}</span>`:''}</span><span class="num">${esc(setsStr(e.sets,exI(e.id).bw))}</span></div>`).join('')}</div>${w.note?`<div class="dn">${esc(w.note)}</div>`:''}</div>`}
+function wCard(w,id='',bc=0){const ex=(w.ex||[]).filter(e=>e.sets&&e.sets.length);return`<div class="hw"${id} style="${gs(w.type)}"><div class="row"><div class="grow"><h3>${esc(T(w.type).n)}</h3><div class="meta"><span class="num">${w.approx?'≈ ':''}${esc(long(w.date))}</span>${w.dur?`<span class="lab">${w.dur} min</span>`:''}</div>${w.flag?`<div class="flag">${esc(w.flag)}</div>`:''}</div>${bc?barcode(w):''}<button class="btn sm ghost" data-act="editw" data-id="${esc(w.id)}">Edit</button></div><div class="exl">${ex.map(e=>`<div><span>${esc(exN(e))}${e.note?`<br><span class="n">${esc(e.note)}</span>`:''}</span><span class="num">${esc(setsStr(e.sets,exI(e.id).bw))}</span></div>`).join('')}</div>${w.note?`<div class="dn">${esc(w.note)}</div>`:''}</div>`}
 function vHist(){let h=top('Log')+stripCard()+monthCard();const items=[...S.workouts.map(w=>({k:'w',date:w.date,ts:w.ts||0,o:w})),...S.runs.map(r=>({k:'r',date:r.date,ts:0,o:r})),...S.ball.map(b=>({k:'b',date:b.date,ts:0,o:b}))].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
 if(!items.length)return h+'<div class="empty">Nothing logged yet</div>';let mo='',body='',newer=null;const seen=new Set();
 for(const it of items){if(it.k==='w'){if(newer){const gg=diff(it.date,newer);if(gg>=7)body+=`<div class="gapd">${gg} days off</div>`}newer=it.date}
 const m=it.date.slice(0,7);if(m!==mo){mo=m;const dd=pd(it.date);body+=`<h2 class="month">${MON[dd.getMonth()]} ${dd.getFullYear()}</h2>`}
 const id=seen.has(it.date)?'':` id="d-${it.date}"`;seen.add(it.date);
-if(it.k==='w')body+=wCard(it.o,id);else if(it.k==='r')body+=`<div class="mini"${id}>${ic('run',16)}<span class="grow">${fmt(it.o.km)} km in ${mmss(it.o.sec)}</span><span class="num">${esc(short(it.date))}</span><button class="ib ghost" data-act="delrun" data-id="${esc(it.o.id)}" aria-label="Delete run">${ic('trash',16)}</button></div>`;else body+=`<div class="mini"${id}>${ic('ball',16)}<span class="grow">Basketball${it.o.note?`, ${esc(it.o.note)}`:''}</span><span class="num">${esc(short(it.date))}</span><button class="ib ghost" data-act="delball" data-id="${esc(it.o.id)}" aria-label="Delete basketball day">${ic('trash',16)}</button></div>`}
+if(it.k==='w')body+=wCard(it.o,id,1);else if(it.k==='r')body+=`<div class="mini"${id}>${ic('run',16)}<span class="grow">${fmt(it.o.km)} km in ${mmss(it.o.sec)}</span><span class="num">${esc(short(it.date))}</span><button class="ib ghost" data-act="delrun" data-id="${esc(it.o.id)}" aria-label="Delete run">${ic('trash',16)}</button></div>`;else body+=`<div class="mini"${id}>${ic('ball',16)}<span class="grow">Basketball${it.o.note?`, ${esc(it.o.note)}`:''}</span><span class="num">${esc(short(it.date))}</span><button class="ib ghost" data-act="delball" data-id="${esc(it.o.id)}" aria-label="Delete basketball day">${ic('trash',16)}</button></div>`}
 return h+`<div>${body}</div>`}
 function vSet(){let h=`<div class="top"><button class="ib ghost back" data-act="nav" data-v="home" aria-label="Back to Today">${ic('chevL',22)}</button><h1>Settings</h1></div>`;if(!S.rEdit)S.rEdit=JSON.parse(JSON.stringify(S.cfg));const R=S.rEdit,day=S.rDay,list=R.routine[day];
 h+=`<h2 class="sh" style="margin-top:0">Routine</h2><p class="sec">Push, Pull, Legs, rest, Upper, Lower, rest. The rotation moves with you if you shift a day</p><div class="scroll" style="margin-top:12px">${TKEYS.map(k=>`<button class="chip${k===day?' on':''}" data-act="rday" data-t="${k}" aria-pressed="${k===day}">${pm(k)}${T(k).n}</button>`).join('')}</div><section class="card">`;
