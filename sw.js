@@ -1,7 +1,7 @@
 // Notch offline support.
 // The app opens straight from the phone (no waiting on gym signal) and checks for a newer version in the background.
 // Fonts live in their own cache so an update never throws them away.
-const CACHE = 'gymlog-v12';
+const CACHE = 'gymlog-v13';
 const FONTS = 'notch-fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 

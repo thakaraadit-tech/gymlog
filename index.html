@@ -566,6 +566,63 @@ body.logging #mini{display:none}
 .atr .lab{display:block;margin-top:2px}
 .atr .num{text-align:right}
 .atv .caln{margin-top:0}
+/* Today: look 3 */
+.xc-hero{margin-top:4px}
+.xc-issue{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line2);font-size:14px;line-height:20px;color:var(--tx2)}
+.xc-issue span:first-child{font-family:var(--f-disp);font-variation-settings:'SOFT' 100;font-weight:600;color:var(--tx)}
+.xc-cover{display:flex;flex-direction:column}
+.xc-hero .musc{align-self:center;margin-top:12px;width:min(236px,62vw);height:auto;aspect-ratio:220/206;--s1:var(--bg)}
+.xc-name{margin:4px 0 0;font:600 min(128px,31vw)/.82 var(--f-disp);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.05em;overflow-wrap:break-word;min-width:0}
+.xc-ex{list-style:none;margin:20px 0 0;padding:0;counter-reset:x}
+.xc-ex li{border-top:1px solid var(--line)}
+.xc-ex li:last-child{border-bottom:1px solid var(--line)}
+.xc-exr{display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;text-align:left;color:var(--tx);font:500 16px/22px var(--f-body)}
+.xc-exr:active{opacity:.6}
+.xc-i{flex:none;width:16px;font:600 18px/22px var(--f-disp);font-variation-settings:'SOFT' 100;color:var(--tx3)}
+.xc-exr .num{color:var(--tx2);font-weight:400}
+.xc-tag{font-size:13px;color:var(--tx3)}
+.xc-go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:24px;border-radius:28px;background:var(--tx);color:var(--on-light);font:600 17px/1 var(--f-body);transition:transform .16s var(--ease)}
+.xc-go:active{transform:scale(.98)}
+.xc-alt{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.xc-chip{display:flex;align-items:center;gap:6px;height:44px;padding:0 10px;border-radius:22px;color:var(--tx2);font:500 14px/1 var(--f-body)}
+.xc-chip:active{background:var(--s2)}
+.xc-sec{margin-top:44px}
+.xc-week{cursor:pointer}
+.xc-lab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding-bottom:8px;border-bottom:1px solid var(--line2);font-size:14px;line-height:20px;color:var(--tx2)}
+.xc-line{margin:16px 0 0;font:600 36px/1.08 var(--f-disp);font-variation-settings:'SOFT' 100;letter-spacing:-.02em;text-wrap:balance}
+.xc-sub{margin:10px 0 0;font-size:15px;line-height:22px;color:var(--tx2);max-width:34ch}
+.xc-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:20px}
+.xc-d{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;line-height:16px;color:var(--tx3)}
+.xc-d.t{color:var(--tx);font-weight:600}
+.xc-bar{display:flex;gap:2px;width:100%;height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.xc-bar i{flex:1;background:var(--p)}
+.xc-bar b{margin:0 auto;width:6px;border-radius:3px;background:var(--tx2)}
+.xc-d.t .xc-bar{background:var(--tx3)}
+.xc-d.f .xc-bar{background:var(--s2)}
+.xc-link{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 4px;color:var(--tx);font:500 14px/1 var(--f-body)}
+.xc-bwb{display:flex;align-items:baseline;gap:8px;margin-top:12px;color:var(--tx)}
+.xc-bwn{font:600 88px/.9 var(--f-disp);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:-.04em}
+.xc-u{font-size:20px;color:var(--tx2)}
+.xc-pr{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:16px 0;text-align:left;color:var(--tx);border-bottom:1px solid var(--line)}
+.xc-pr:last-child{border-bottom:0}
+.xc-pn{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--tx2)}
+.xc-pn .pm{width:8px;height:8px;box-shadow:none}
+.xc-pd{margin-left:auto;color:var(--tx3)}
+.xc-pv{margin-top:4px;font:600 32px/1.1 var(--f-disp);font-variation-settings:'SOFT' 100;letter-spacing:-.02em}
+.xc-pw{font-size:14px;line-height:20px;color:var(--tx3)}
+.xc-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.xc-quick button{height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--tx2);font-size:13px;line-height:16px}
+.xc-quick button+button{border-left:1px solid var(--line)}
+.xc-quick button:active,.xc-link:active{opacity:.6}
+.hero.xc-hero{background:none;border:0;border-radius:0;padding:0;overflow:visible}
+.hero.xc-hero .musc{position:static;right:auto;top:auto}
+.hero .xc-name{font-size:min(128px,31vw);line-height:.82;padding-top:0;letter-spacing:-.05em}
+.xc-ex li.plain{display:flex;justify-content:space-between;padding:12px 0;font-weight:500}
+.xc-ex+.xc-go{margin-top:24px}
+.xq{display:block;width:100%;margin:4px 0 24px;text-align:left;color:var(--tx);cursor:pointer;transition:opacity .15s var(--ease)}
+.xq:active{opacity:.7}
+.xq-t{display:block;font:600 28px/1.15 var(--f-disp);font-variation-settings:'SOFT' 100;letter-spacing:-.015em;text-indent:-.4em;text-wrap:balance}
+.xq-a{display:block;margin-top:10px;font-size:14px;line-height:20px;color:var(--tx2)}
 </style>
 </head>
 <body>
@@ -721,24 +778,41 @@ const top=(t,sub,extra='')=>`<div class="top"><h1>${t}</h1>${sub?`<div class="ri
 const bwMeta=lb=>{const ago=diff(lb.date,today());return ago<7?`<span class="num">7-day avg ${fmt(lb.avg)} kg</span><span class="lab">${esc(short(lb.date))}</span>`:`<span class="lab">Last weigh-in ${esc(short(lb.date))}, ${ago} days ago</span>`};
 const prRow=e=>`<button class="pr" data-act="toex" data-id="${esc(e.ex)}" style="${gs(e.type)}"><span class="pm"></span><span class="grow"><span class="pn">${esc(e.name)}</span><span class="pv"><b>${esc(e.v)}</b><span class="lab">${esc(e.was)}</span></span></span><span class="num">${esc(short(e.date))}</span></button>`;
 
-function vHome(){const n=nextUp(),t=n.type,r=S.cfg.routine[t]||[];let h=top('Notch',long(today()),`<button class="ib ghost gear" data-act="nav" data-v="set" aria-label="Settings">${ic('set',20)}</button>`);const d=S.draft;
-const ht=d?d.type:t;h+=`<section class="hero" style="${gs(ht)};${vn('whead')}">${musc(ht)}`;
-if(d){const m=Math.round((Date.now()-d.start)/60000);const act=d.ex.filter(e=>!e.skip),tot=act.reduce((a,e)=>a+e.sets.length,0),dn=act.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);h+=`<div class="head"><h2 style="${vn('wname')}" aria-label="${esc(T(d.type).n)}">${chs(T(d.type).n)}</h2><p class="sec">${d.editing?'Editing a saved workout':`In progress, ${m} min in`}</p></div><ul class="exlist"><li class="plain"><span>Sets ticked</span><span class="num">${dn} of ${tot}</span></li></ul><div class="go"><button class="btn pri full lg" data-act="resume">${d.editing?'Continue editing':'Resume workout'}</button><button class="btn ghost danger full" style="margin-top:8px" data-act="closew">${d.editing?'Discard changes':'Discard workout'}</button></div>`}
-else{h+=`<div class="head"><h2 style="${vn('wname')}" aria-label="${esc(T(t).n)}">${chs(T(t).n)}</h2><p class="sec">${n.doneToday?'Done for today, this one is next':n.rest?'Rest day today, this one is next':'Next in your rotation'}</p></div><ul class="exlist">${r.map((it,i)=>{const p=lastEx(it.id,today());return`<li style="${vn('ex'+i)}"><button class="exrow" data-act="toex" data-id="${esc(it.id)}"><span><span style="${vn(xn(it.id))}">${esc(exI(it.id).n)}</span>${it.opt?'<span class="tag">optional</span>':''}</span><span class="num">${p?esc(setsStr(p.e.sets,exI(it.id).bw)):'new'}</span></button></li>`}).join('')}</ul><div class="go"><button class="btn pri full lg" data-act="start" data-t="${t}">Start ${esc(T(t).n.toLowerCase())}</button><div class="alt">${TKEYS.filter(k=>k!==t).map(k=>`<button class="chip" data-act="start" data-t="${k}">${pm(k)}${T(k).n}</button>`).join('')}</div></div>`}
+/* Today, look 3 (editorial) with a daily quote. Quotes are short, real and credited */
+const QUO={
+  go:[["Everybody wanna be a bodybuilder, but don't nobody wanna lift no heavy-ass weight.","Ronnie Coleman"],["The last three or four reps is what makes the muscle grow.","Arnold Schwarzenegger"],["The Iron never lies to you.","Henry Rollins"],["Rest at the end, not in the middle.","Kobe Bryant"],["If you want to be the best, you have to do things that other people aren't willing to do.","Michael Phelps"],["The worst thing I can be is the same as everybody else.","Arnold Schwarzenegger"],["Stay hard.","David Goggins"]],
+  back:[["Ain't nothin' to it but to do it.","Ronnie Coleman"],["Who's gonna carry the boats?","David Goggins"],["Discipline equals freedom.","Jocko Willink"],["Hard work beats talent when talent doesn't work hard.","Tim Notke"],["Champions keep playing until they get it right.","Billie Jean King"],["Strength does not come from physical capacity. It comes from an indomitable will.","Mahatma Gandhi"]],
+  done:[["Light weight, baby!","Ronnie Coleman"],["Yeah buddy!","Ronnie Coleman"],["The Iron never lies to you.","Henry Rollins"]]
+};
+function pickQuote(n){const g=n.gap,k=g==null?'go':(g===0||n.rest)?'done':g>=5?'back':'go',L=QUO[k],day=Math.round(+pd(today())/864e5);return L[(day+(S.qn||0))%L.length]}
+const nWords=n=>{const A=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],B=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];return n<20?A[n]:n<100?B[Math.floor(n/10)]+(n%10?'-'+A[n%10]:''):String(n)};
+const capF=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function vHome(){const n=nextUp(),t=n.type,d=S.draft,ht=d?d.type:t,g=n.gap,wc=weekCount(),ws=sorted(),L=ws[ws.length-1];
+let h=top('Notch',long(today()),`<button class="ib ghost gear" data-act="nav" data-v="set" aria-label="Settings">${ic('set',20)}</button>`);
+const q=pickQuote(n);
+h+=`<button class="xq" data-act="quote" aria-label="${esc(q[0])} ${esc(q[1])}. Tap for another quote"><span class="xq-t" aria-hidden="true">“${esc(q[0])}”</span><span class="xq-a" aria-hidden="true">${esc(q[1])}</span></button>`;
+const st=d?(d.editing?'Editing a saved workout':`In progress, ${Math.round((Date.now()-d.start)/60000)} min in`):n.doneToday?'Done for today, this one is next':n.rest?'Rest day today, this one is next':'Next in your rotation';
+h+=`<section class="hero xc-hero" style="${gs(ht)};${vn('whead')}"><div class="xc-issue"><span>${d&&d.editing?'Edit':'No. '+(S.workouts.length+1)}</span><span>${esc(st)}</span></div><div class="xc-cover">${musc(ht)}<h2 class="xc-name" style="${vn('wname')}" aria-label="${esc(T(ht).n)}">${chs(T(ht).n)}</h2></div>`;
+if(d){const act=d.ex.filter(e=>!e.skip),tot=act.reduce((a,e)=>a+e.sets.length,0),dn=act.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);
+h+=`<ul class="xc-ex"><li class="plain"><span>Sets ticked</span><span class="num">${dn} of ${tot}</span></li></ul><button class="xc-go" data-act="resume">${d.editing?'Continue editing':'Resume workout'}</button><button class="btn ghost danger full" style="margin-top:8px" data-act="closew">${d.editing?'Discard changes':'Discard workout'}</button>`}
+else{const r=S.cfg.routine[t]||[];
+h+=`<ol class="xc-ex">${r.map((it,i)=>{const p=lastEx(it.id,today());return`<li style="${vn('ex'+i)}"><button class="xc-exr" data-act="toex" data-id="${esc(it.id)}"><span class="xc-i">${i+1}</span><span class="grow"><span style="${vn(xn(it.id))}">${esc(exI(it.id).n)}</span>${it.opt?'<span class="xc-tag">optional</span>':''}</span><span class="num">${p?esc(setsStr(p.e.sets,exI(it.id).bw)):'new'}</span></button></li>`}).join('')}</ol>
+<button class="xc-go" data-act="start" data-t="${t}">Start ${esc(T(t).n.toLowerCase())}</button><div class="xc-alt">${TKEYS.filter(k=>k!==t).map(k=>`<button class="xc-chip" data-act="start" data-t="${k}">${pm(k)}${T(k).n}</button>`).join('')}</div>`}
 h+=`</section>`;
-const g=n.gap,wc=weekCount();let msg='Log your first workout and this starts counting';
-if(g!=null){msg=g===0?`Session logged. Eat, sleep, back for ${T(t).n.toLowerCase()}`:g<=2?'On track. Rest days are part of the plan':g<5?`Rest days are planned, this one isn't. Get in today`:g<14?`This is how 25 Sep turned into 17 Nov. Get in today, even a short session`:`You've come back from a long break before and it went fine. Don't let this one run longer`}
-const gl=g==null?'':g===0?'Trained today':g===1?'Last session yesterday':`${g} days since your last session`;
-h+=`<section class="card cons" data-act="nav" data-v="hist" role="button" tabindex="0" aria-label="This week, ${wc} of 5 sessions. Opens your log"><div class="wkh"><span class="ct">This week</span>${ic('chevR',18)}</div><div class="fig"><span class="big"><span class="cu">${wc}</span><small>of 5 sessions</small></span></div><div class="week">`;
-const wk=weekStart();for(let i=0;i<7;i++){const s=addDays(wk,i),w=S.workouts.filter(x=>x.date===s),o=S.runs.some(x=>x.date===s)||S.ball.some(x=>x.date===s);h+=`<div class="wd${s===today()?' t':''}${s>today()?' f':''}" style="--i:${i}" aria-label="${esc(long(s))}${w.length?', '+esc(w.map(x=>T(x.type).n).join(' and ')):''}"><span class="l">${'MTWTFSS'[i]}</span><span class="mk">${w.map(x=>pm(x.type)).join('')}${o?'<span class="ring"></span>':''}${!w.length&&!o?'<span class="empty-dot"></span>':''}</span></div>`}
-h+=`</div>${gl?`<p class="gapl${g>=3?' warn':''}">${esc(gl)}</p>`:''}<p class="msg">${esc(msg)}</p></section>`;
+const msg=g==null?'Log your first workout and this starts counting':g===0?`Eat, sleep, back for ${T(t).n.toLowerCase()}`:g<=2?'On track. Rest days are part of the plan':g<5?"Rest days are planned, this one isn't. Get in today":g<14?'This is how 25 Sep turned into 17 Nov. Get in today, even a short session':"You've come back from a long break before and it went fine. Don't let this one run longer";
+const line=g==null?'Your first session is waiting.':g===0?'Trained today.':`${capF(nWords(g))} ${g===1?'day':'days'} since ${T(L.type).n.toLowerCase()}.`;
+h+=`<section class="xc-sec"><div class="xc-lab"><span>Since your last session</span><span>${L?esc(short(L.date)):''}</span></div><p class="xc-line">${esc(line)}</p><p class="xc-sub">${esc(msg)}</p></section>`;
+const wk=weekStart();let days='';for(let i=0;i<7;i++){const s=addDays(wk,i),w=S.workouts.filter(x=>x.date===s),o=S.runs.some(x=>x.date===s)||S.ball.some(x=>x.date===s);days+=`<div class="xc-d${s===today()?' t':''}${s>today()?' f':''}" aria-label="${esc(long(s))}${w.length?', '+esc(w.map(x=>T(x.type).n).join(' and ')):''}"><span>${'MTWTFSS'[i]}</span><span class="xc-bar">${w.map(x=>`<i style="${gs(x.type)}"></i>`).join('')}${o&&!w.length?'<b></b>':''}</span></div>`}
+h+=`<section class="xc-sec xc-week" data-act="nav" data-v="hist" role="button" tabindex="0" aria-label="This week, ${wc} of 5 sessions. Opens your log"><div class="xc-lab"><span>This week</span><span>${wc} of 5</span></div><p class="xc-line">${wc===0?'Nothing logged yet.':wc>=5?'All five done.':`${capF(nWords(wc))} down, ${nWords(5-wc)} to go.`}</p><div class="xc-days">${days}</div></section>`;
 const bs=bwSeries(),lb=bs[bs.length-1];
-h+=`<section class="card"><button class="cardhead" data-act="tostat" data-tab="body" aria-label="Body weight details"><span class="grow"><span class="ct">Body weight</span>${lb?`<span class="meta">${bwMeta(lb)}</span>`:'<span class="lab">No weigh-ins yet</span>'}</span>${lb?`<span class="big"><span class="cu">${fmt(lb.kg)}</span><small>kg</small></span>`:''}${ic('chevR',18)}</button>${bs.length>1?`<div class="chart" id="c-bwh"></div>`:''}<button class="btn sm" style="margin-top:16px" data-act="addbw">${ic('scale',16)}Weigh in</button></section>`;
+h+=`<section class="xc-sec"><div class="xc-lab"><span>Body weight</span><button class="xc-link" data-act="addbw">${ic('scale',16)}Weigh in</button></div>${lb?`<button class="xc-bwb" data-act="tostat" data-tab="body" aria-label="Body weight details"><span class="xc-bwn">${fmt(lb.kg)}</span><span class="xc-u">kg</span></button><p class="xc-sub">${(()=>{const ago=diff(lb.date,today());return ago<7?`7-day average ${fmt(lb.avg)} kg`:`Last weigh-in ${esc(short(lb.date))}, ${ago} days ago`})()}</p>`:'<p class="xc-sub">No weigh-ins yet</p>'}${bs.length>1?'<div class="chart" id="c-bwh"></div>':''}</section>`;
 if(bs.length>1)charts.push({id:'c-bwh',h:96,series:[{pts:bs.map(x=>({x:+pd(x.date),y:x.kg})),c:'var(--tx3)',dots:true},{pts:bs.map(x=>({x:+pd(x.date),y:x.avg})),c:'var(--tx)',w:2}]});
 const ev=prEvents().slice(-3).reverse();
-h+=`<h2 class="sh">Recent PRs</h2><section class="card">${ev.length?ev.map(prRow).join(''):'<div class="empty">Beat a previous number and it shows up here</div>'}</section>`;
-h+=`<div class="quick"><button class="btn" data-act="addrun">${ic('run',18)}Run</button><button class="btn" data-act="addball">${ic('ball',18)}Basketball</button><button class="btn" data-act="ai">${ic('doc',18)}AI summary</button></div>`;
+h+=`<section class="xc-sec"><div class="xc-lab"><span>Recent PRs</span><span>${ev.length||''}</span></div>${ev.length?ev.map(e=>`<button class="xc-pr" data-act="toex" data-id="${esc(e.ex)}" style="${gs(e.type)}"><span class="xc-pn"><span class="pm"></span>${esc(e.name)}<span class="xc-pd">${esc(short(e.date))}</span></span><span class="xc-pv">${esc(e.v)}</span><span class="xc-pw">${esc(capF(e.was))}</span></button>`).join(''):'<p class="xc-sub">Beat a previous number and it shows up here</p>'}</section>`;
+h+=`<div class="xc-quick"><button data-act="addrun">${ic('run',20)}<span>Run</span></button><button data-act="addball">${ic('ball',20)}<span>Basketball</span></button><button data-act="ai">${ic('doc',20)}<span>AI summary</span></button></div>`;
 return h}
+function quoteNext(b){S.qn=(S.qn||0)+1;const q=pickQuote(nextUp()),t=b.querySelector('.xq-t'),a=b.querySelector('.xq-a');const set=()=>{t.textContent='“'+q[0]+'”';a.textContent=q[1];b.setAttribute('aria-label',q[0]+' '+q[1]+'. Tap for another quote')};
+if(reduced()||!b.animate){set();return}clearTimeout(b._qt);b.getAnimations().forEach(x=>x.cancel());b.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-in',fill:'forwards'});b._qt=setTimeout(()=>{set();b.getAnimations().forEach(x=>x.cancel());b.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE})},140)}
 
 function focusPos(d){if(S.foc){const [ei,si]=S.foc,e=d.ex[ei];if(e&&!e.skip&&e.sets[si]&&!e.sets[si].done)return S.foc}for(let ei=0;ei<d.ex.length;ei++){const e=d.ex[ei];if(e.skip)continue;const si=e.sets.findIndex(s=>!s.done);if(si>=0)return[ei,si]}return null}
 function stepper(f,a,val,unit,label){return`<div class="step"><button data-act="${f}-" ${a} aria-label="Less ${label}">${ic('minus',18)}</button><label class="sval"><input data-f="${f}" ${a} inputmode="${f==='w'?'decimal':'numeric'}" value="${val}" aria-label="${label}"><span>${unit}</span></label><button data-act="${f}+" ${a} aria-label="More ${label}">${ic('plus',18)}</button></div>`}
@@ -1092,6 +1166,7 @@ pickstat:()=>{const ws=sorted();sheet(`<h3>Pick an exercise</h3><div class="plis
 setstat:b=>{const ol=$('#c-ex polyline'),pa=ol&&ol.getAttribute('points');S.statEx=b.dataset.id;close();animIn=false;render();scrollTo(0,0);morphChart(pa)},
 toex:b=>{S.statTab='lifts';S.statEx=b.dataset.id;go('stats')},
 tostat:b=>{S.statTab=b.dataset.tab;go('stats')},
+quote:b=>quoteNext(b),
 calall:()=>{S.calAll=!S.calAll;render();calSwap()},
 calmo:b=>{S.cal={y:+b.dataset.y,m:+b.dataset.m};S.calAll=false;render();calSwap()},
 calm:b=>{let {y,m}=S.cal;m+=+b.dataset.d;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};render();slideCal(+b.dataset.d)},
