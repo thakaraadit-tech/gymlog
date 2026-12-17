@@ -531,6 +531,41 @@ body.logging #mini{display:none}
 :is(.intro,.anim) .puc .col{animation:gy .5s var(--ease) both;transform-box:fill-box;transform-origin:bottom;animation-delay:calc(var(--i)*40ms + .3s)}
 @keyframes gx{from{transform:scaleX(0)}}
 @keyframes gy{from{transform:scaleY(0)}}
+/* all-time calendar view */
+.calhd{text-align:center}
+.calt{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:12px;font-size:17px;line-height:24px;font-weight:600;color:var(--tx);transition:background-color .15s var(--ease)}
+.calt .i{color:var(--tx3)}
+.calt:hover,.calt:active{background:var(--s2)}
+.atn{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:16px}
+.atn>div{display:flex;flex-direction:column;gap:4px}
+.atn .mid{font-size:26px;line-height:30px;white-space:nowrap}
+.ats{margin-top:12px}
+.atbar{display:flex;gap:2px;height:10px;margin-top:20px}
+.atbar span{background:var(--p);min-width:4px}
+.atbar span:first-child{border-radius:5px 0 0 5px}
+.atbar span:last-child{border-radius:0 5px 5px 0}
+.atbar span:only-child{border-radius:5px}
+.atleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:12px}
+.atleg>span{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--tx2)}
+.atleg .pm{margin-top:0}
+.atleg .num{font-size:13px;line-height:18px;color:var(--tx3)}
+.atm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.atmo{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:12px;text-align:left;transition:background-color .15s var(--ease)}
+.atmo:hover,.atmo:active{background:var(--s2)}
+.atl{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:13px;line-height:18px;font-weight:600;color:var(--tx)}
+.atl .num{font-size:12px;line-height:16px;font-weight:400;color:var(--tx3)}
+.atg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;width:100%}
+.atg i{aspect-ratio:1;border-radius:2px;background:var(--s3)}
+.atg i.o{background:none}
+.atg i.w{background:var(--p)}
+.atg i.f{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.atr{margin-top:16px;border-top:1px solid var(--line)}
+.atr>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.atr>div:last-child{border-bottom:0}
+.atr>div>span:first-child{font-size:15px;line-height:20px;color:var(--tx)}
+.atr .lab{display:block;margin-top:2px}
+.atr .num{text-align:right}
+.atv .caln{margin-top:0}
 </style>
 </head>
 <body>
@@ -884,6 +919,27 @@ let lio=null;
 function watchLater(on){if(lio)lio.disconnect();if(!on||!window.IntersectionObserver)return;lio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;lio.unobserve(el);el.classList.add('anim');if(el.dataset.later){delete el.dataset.later;drawIn(el)}setTimeout(()=>el.classList.remove('anim'),1800)}));$('#app').querySelectorAll('.chart,.mlst').forEach(el=>{if(el.getBoundingClientRect().top+scrollY>innerHeight)lio.observe(el)})}
 function overview(){if(!S.workouts.length)return`<div class="empty">Log a workout to see your graphs</div>`;return heatCard()+tvnCard()+svhCard()+ladderCard()}
 
+/* all-time view of the Log calendar: tap the month name to open it, tap a month to go back */
+function weekOf(s){const t=pd(s);t.setDate(t.getDate()-((t.getDay()+6)%7));return ds(t)}
+function allCard(){const ws=sorted();const hd=`<section class="card"><div class="calh atvh"><h2 class="ct grow calhd"><button class="calt" data-act="calall" aria-expanded="true">All time${ic('up',16)}</button></h2></div>`;
+if(!ws.length)return hd+'<div class="empty">Nothing logged yet</div></section>';
+const g=x=>Math.round(x).toLocaleString('en-GB');let sets=0,kg=0;
+for(const w of ws)for(const e of w.ex||[]){const bw=exI(e.id).bw;for(const s of e.sets||[])if(s.r>0){sets++;if(!bw)kg+=(Number(s.w)||0)*s.r}}
+const n=ws.length,first=ws[0].date,cnt={};for(const k of TKEYS)cnt[k]=0;for(const w of ws)if(cnt[w.type]!=null)cnt[w.type]++;
+const wk={};for(const w of ws){const k=weekOf(w.date);wk[k]=(wk[k]||0)+1}const keys=Object.keys(wk).sort();
+let best=keys[0];for(const k of keys)if(wk[k]>wk[best])best=k;
+let run=1,bs=1,cur=keys[0],bStart=keys[0],bEnd=keys[0];for(let i=1;i<keys.length;i++){if(diff(keys[i-1],keys[i])===7)run++;else{run=1;cur=keys[i]}if(run>bs){bs=run;bStart=cur;bEnd=keys[i]}}
+let h=hd+`<div class="atv"><div class="atn">${[[n,n===1?'session':'sessions'],[sets,'sets'],[kg,'kg lifted']].map(([v,l])=>`<div><span class="mid">${g(v)}</span><span class="lab">${l}</span></div>`).join('')}</div><p class="lab ats">Since ${esc(short(first))} ${pd(first).getFullYear()}</p>`;
+h+=`<div class="atbar" role="img" aria-label="${esc(TKEYS.map(k=>T(k).n+' '+cnt[k]).join(', '))}">${TKEYS.filter(k=>cnt[k]).map(k=>`<span style="${gs(k)};flex-grow:${cnt[k]}"></span>`).join('')}</div><div class="atleg">${TKEYS.map(k=>`<span>${pm(k)}${esc(T(k).n)}<span class="num">${cnt[k]}</span></span>`).join('')}</div>`;
+const now=pd(today()),d0=pd(first);let y=d0.getFullYear(),m=d0.getMonth(),mo='',guard=0;const multi=y!==now.getFullYear();
+while((y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth()))&&guard++<240){const days=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;let cells='',c=0;
+for(let i=0;i<off;i++)cells+='<i class="o"></i>';
+for(let dd=1;dd<=days;dd++){const s=ds(new Date(y,m,dd)),w=ws.filter(x=>x.date===s);c+=w.length;cells+=`<i class="${w.length?'w':''}${s>today()?' f':''}"${w.length?` style="${gs(w[0].type)}"`:''}></i>`}
+mo+=`<button class="atmo" data-act="calmo" data-y="${y}" data-m="${m}" aria-label="${MON[m]} ${y}, ${c} session${c===1?'':'s'}"><span class="atl"><span>${MON[m]}${multi&&(m===0||!mo)?' '+y:''}</span><span class="num">${c}</span></span><span class="atg">${cells}</span></button>`;
+m++;if(m>11){m=0;y++}}
+h+=`<div class="atm">${mo}</div><div class="atr"><div><span>Most in a week<span class="lab">Week of ${esc(short(best))}</span></span><span class="num">${wk[best]} session${wk[best]===1?'':'s'}</span></div><div><span>Longest streak<span class="lab">${esc(short(bStart))} to ${esc(short(addDays(bEnd,6)))}</span></span><span class="num">${bs} week${bs===1?'':'s'} in a row</span></div></div><p class="lab caln">Tap a month to open it</p></div></section>`;
+return h}
+function calSwap(){if(reduced())return;[$('.atv'),$('.cal'),$('.caln')].forEach(el=>el&&el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:EASE}))}
 function vStats(){let h=top('Progress');const tab=S.statTab||'over';
 const sgi=['over','lifts','body','runs'].indexOf(tab),sgf=S._segFrom==null?sgi:S._segFrom;S._segFrom=null;h+=`<div class="seg s4" role="tablist" aria-label="Progress" style="--n:${sgf}" data-n="${sgi}"><span class="segpill" aria-hidden="true"></span>${[['over','Overview'],['lifts','Lifts'],['body','Body'],['runs','Runs']].map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="stab" data-tab="${k}">${l}</button>`).join('')}</div>`;
 if(tab==='over')return h+overview();if(tab==='body')return h+bodyCard();if(tab==='runs')return h+runsCard();
@@ -909,11 +965,11 @@ return h}
 function stripCard(){const W=Math.max(12,Math.min(26,Math.floor((Math.min(innerWidth,560)-74+4)/18))),start=addDays(weekStart(),-7*(W-1));let cells='',lastM=-1,count=0;
 for(let k=0;k<W;k++){for(let d=0;d<7;d++){const s=addDays(start,k*7+d),dt=pd(s);if(d===0&&dt.getMonth()!==lastM&&k<W-1){cells+=`<span class="ml" style="grid-column:${k+1};grid-row:1">${MON[dt.getMonth()]}</span>`;lastM=dt.getMonth()}const w=S.workouts.filter(x=>x.date===s);if(w.length)count++;cells+=`<span class="q${w.length?' w':''}${s>today()?' f':''}" style="--k:${k+d};grid-column:${k+1};grid-row:${d+2};${w.length?gs(w[0].type):''}" title="${esc(long(s))}${w.length?', '+esc(T(w[0].type).n):''}"></span>`}}
 return`<section class="card"><div class="row"><h2 class="ct grow">Training strip</h2><span class="lab">${count} sessions in ${W} weeks</span></div><div class="strip-wrap"><div class="strip" role="img" aria-label="${count} training days in the last ${W} weeks">${cells}</div></div>${(()=>{const bk=breaks(7).sort((p,q)=>q.g-p.g)[0];return bk?`<p class="lab gn">Longest break ${bk.g} days, ${esc(short(bk.from))} to ${esc(short(bk.to))}</p>`:''})()}</section>`}
-function monthCard(){const now=pd(today());if(!S.cal)S.cal={y:now.getFullYear(),m:now.getMonth()};const {y,m}=S.cal;const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
-let h=`<section class="card"><div class="calh"><button class="ib ghost" data-act="calm" data-d="-1" aria-label="Previous month">${ic('chevL',20)}</button><h2 class="ct grow" style="text-align:center;font-size:17px">${MON[m]} ${y}</h2><button class="ib ghost" data-act="calm" data-d="1" aria-label="Next month">${ic('chevR',20)}</button></div><div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')}`;
+function monthCard(){if(S.calAll)return allCard();const now=pd(today());if(!S.cal)S.cal={y:now.getFullYear(),m:now.getMonth()};const {y,m}=S.cal;const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+let h=`<section class="card"><div class="calh"><button class="ib ghost" data-act="calm" data-d="-1" aria-label="Previous month">${ic('chevL',20)}</button><h2 class="ct grow calhd"><button class="calt" data-act="calall" aria-expanded="false">${MON[m]} ${y}${ic('down',16)}</button></h2><button class="ib ghost" data-act="calm" data-d="1" aria-label="Next month">${ic('chevR',20)}</button></div><div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')}`;
 for(let i=0;i<off;i++)h+='<div></div>';let trained=0;
 for(let dd=1;dd<=days;dd++){const s=ds(new Date(y,m,dd));const w=S.workouts.filter(x=>x.date===s);const o=S.runs.some(x=>x.date===s)||S.ball.some(x=>x.date===s);if(w.length)trained++;h+=`<button class="c${w.length?' w':''}${s===today()?' t':''}" data-act="day" data-d="${s}" aria-label="${esc(long(s))}${w.length?', '+esc(w.map(x=>T(x.type).n).join(' and ')):''}"><span class="d">${dd}</span><span class="mk">${w.map(x=>pm(x.type)).join('')}${o?'<span class="ring"></span>':''}</span></button>`}
-return h+`</div><p class="lab caln">${trained} training day${trained===1?'':'s'} in ${MON[m]}. Tap a day to jump to it</p><div class="calk">${TKEYS.filter(k=>k!=='lower').map(k=>`<span>${pm(k)}${k==='legs'?'Legs / Lower':T(k).n}</span>`).join('')}<span><span class="ring"></span>Run or basketball</span></div></section>`}
+return h+`</div><p class="lab caln">${trained} training day${trained===1?'':'s'} in ${MON[m]}. Tap a day to jump to it, or the month for all time</p><div class="calk">${TKEYS.filter(k=>k!=='lower').map(k=>`<span>${pm(k)}${k==='legs'?'Legs / Lower':T(k).n}</span>`).join('')}<span><span class="ring"></span>Run or basketball</span></div></section>`}
 function wCard(w,id='',bc=0){const ex=(w.ex||[]).filter(e=>e.sets&&e.sets.length);return`<div class="hw"${id} style="${gs(w.type)}"><div class="row"><div class="grow"><h3>${esc(T(w.type).n)}</h3><div class="meta"><span class="num">${w.approx?'≈ ':''}${esc(long(w.date))}</span>${w.dur?`<span class="lab">${w.dur} min</span>`:''}</div>${w.flag?`<div class="flag">${esc(w.flag)}</div>`:''}</div>${bc?barcode(w):''}<button class="btn sm ghost" data-act="editw" data-id="${esc(w.id)}">Edit</button></div><div class="exl">${ex.map(e=>`<div><span>${esc(exN(e))}${e.note?`<br><span class="n">${esc(e.note)}</span>`:''}</span><span class="num">${esc(setsStr(e.sets,exI(e.id).bw))}</span></div>`).join('')}</div>${w.note?`<div class="dn">${esc(w.note)}</div>`:''}</div>`}
 function vHist(){let h=top('Log')+stripCard()+monthCard();const items=[...S.workouts.map(w=>({k:'w',date:w.date,ts:w.ts||0,o:w})),...S.runs.map(r=>({k:'r',date:r.date,ts:0,o:r})),...S.ball.map(b=>({k:'b',date:b.date,ts:0,o:b}))].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
 if(!items.length)return h+'<div class="empty">Nothing logged yet</div>';let mo='',body='',newer=null;const seen=new Set();
@@ -1036,6 +1092,8 @@ pickstat:()=>{const ws=sorted();sheet(`<h3>Pick an exercise</h3><div class="plis
 setstat:b=>{const ol=$('#c-ex polyline'),pa=ol&&ol.getAttribute('points');S.statEx=b.dataset.id;close();animIn=false;render();scrollTo(0,0);morphChart(pa)},
 toex:b=>{S.statTab='lifts';S.statEx=b.dataset.id;go('stats')},
 tostat:b=>{S.statTab=b.dataset.tab;go('stats')},
+calall:()=>{S.calAll=!S.calAll;render();calSwap()},
+calmo:b=>{S.cal={y:+b.dataset.y,m:+b.dataset.m};S.calAll=false;render();calSwap()},
 calm:b=>{let {y,m}=S.cal;m+=+b.dataset.d;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cal={y,m};render();slideCal(+b.dataset.d)},
 day:b=>{const s=b.dataset.d,el=document.getElementById('d-'+s);if(!el){toast('Nothing logged on '+short(s));return}el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},
 rday:b=>{S.rDay=b.dataset.t;S.rOpen=null;render()},
